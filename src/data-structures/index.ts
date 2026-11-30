@@ -74,4 +74,12 @@ export interface RatingI {
   _id?: string;
   book: string;
   score: number;
+  user: string;
+}
+
+export interface UserI {
+  _id: string;
+  email: string;
+  name: string;
+  profilePic: string;
 }
