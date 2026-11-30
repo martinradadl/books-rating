@@ -9,8 +9,17 @@ import { GenresSearch } from "./genre/search";
 import { MoreLists } from "./book-list/more-lists";
 import { BookListsByGenre } from "./book-list/by-genre";
 import { Author } from "./author";
+import { useAppDispatch } from "../redux/hooks";
+import { useEffect } from "react";
+import usersActions from "../redux/actions/users";
 
 export const MainRouter = () => {
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    dispatch(usersActions.getAnonymousUser());
+  }, [dispatch]);
+
   return (
     <Routes>
       <Route path="/" element={<Home />} />
