@@ -4,6 +4,11 @@ export const fakeRating = {
   user: "fakeUserId",
 };
 
+export const fakeUserEmailAndRating = {
+  userEmail: "fakeEmail",
+  rating: fakeRating,
+};
+
 export const fakeRatingDistribution = {
   "1": 10,
   "2": 20,

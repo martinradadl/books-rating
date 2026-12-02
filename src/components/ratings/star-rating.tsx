@@ -42,9 +42,12 @@ export const StarRating: React.FC<StarRatingProps> = ({
   const handleConfirmNewUserRating = () => {
     dispatch(
       ratingsActions.add({
-        book: selectedEdition?.book._id || "",
-        score: newUserRating,
-        user: selectedUser?._id || "",
+        userEmail: selectedUser?.email || "",
+        rating: {
+          book: selectedEdition?.book._id || "",
+          score: newUserRating,
+          user: selectedUser?._id || "",
+        },
       })
     );
     setUserRating?.(newUserRating);
