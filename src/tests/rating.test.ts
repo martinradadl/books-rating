@@ -4,7 +4,7 @@ import actions from "../redux/actions/ratings";
 import { configureStore } from "@reduxjs/toolkit";
 import ratingsReducer from "../redux/reducers/ratings";
 import type { AppDispatch, RootState } from "../redux/store";
-import { fakeRating, fakeRatingDistribution } from "./fake-data/rating";
+import { fakeRating, fakeRatingDistribution, fakeUserEmailAndRating } from "./fake-data/rating";
 
 vi.mock("axios");
 
@@ -27,10 +27,9 @@ describe("Rating Actions", () => {
 
     it("should throw error message when status is not 200", async () => {
       vi.mocked(axios.post).mockRejectedValueOnce(
-        new Error("Failed to add rating"),
+        new Error("Failed to add rating")
       );
-
-      await dispatch(actions.add(fakeRating));
+      await dispatch(actions.add(fakeUserEmailAndRating));
 
       const state = store.getState() as RootState;
       const ratingsState = state.ratings;
@@ -46,7 +45,7 @@ describe("Rating Actions", () => {
         data: fakeRating,
       });
 
-      await dispatch(actions.add(fakeRating));
+      await dispatch(actions.add(fakeUserEmailAndRating));
 
       const state = store.getState() as RootState;
       const ratingsState = state.ratings;
@@ -75,7 +74,7 @@ describe("Rating Actions", () => {
 
     it("should throw error message when status is not 200", async () => {
       vi.mocked(axios.get).mockRejectedValueOnce(
-        new Error("Failed to fetch ratings"),
+        new Error("Failed to fetch ratings")
       );
 
       await dispatch(actions.getRatingDistributionByScore("fakeBookId"));

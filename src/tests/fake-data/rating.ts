@@ -1,6 +1,12 @@
 export const fakeRating = {
   book: "fakeBookId",
   score: 4,
+  user: "fakeUserId",
+};
+
+export const fakeUserEmailAndRating = {
+  userEmail: "fakeEmail",
+  rating: fakeRating,
 };
 
 export const fakeRatingDistribution = {

@@ -7,6 +7,7 @@ import booksReducer from "./reducers/books";
 import editionsReducer from "./reducers/editions";
 import bookListsReducer from "./reducers/book-list";
 import RatingsReducer from "./reducers/ratings";
+import UsersReducer from "./reducers/users";
 
 export const store = configureStore({
   reducer: {
@@ -18,6 +19,7 @@ export const store = configureStore({
     editions: editionsReducer,
     bookLists: bookListsReducer,
     ratings: RatingsReducer,
+    users: UsersReducer,
   },
 });
 

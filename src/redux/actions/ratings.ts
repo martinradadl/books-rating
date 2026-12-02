@@ -8,7 +8,7 @@ const getRatingDistributionByScore = createAsyncThunk(
   async (bookId: string) => {
     try {
       const response = await axios.get(
-        `${API_URL}/ratings/distribution/${bookId}`,
+        `${API_URL}/ratings/distribution/${bookId}`
       );
       return response.data;
     } catch (error: unknown) {
@@ -17,14 +17,17 @@ const getRatingDistributionByScore = createAsyncThunk(
       }
       throw new Error("Failed to fetch ratings");
     }
-  },
+  }
 );
 
-const add = createAsyncThunk<RatingI, RatingI>(
+const add = createAsyncThunk<RatingI, { userEmail: string; rating: RatingI }>(
   "ratings/add",
-  async (newRating: RatingI) => {
+  async ({ userEmail, rating }) => {
     try {
-      const response = await axios.post(`${API_URL}/ratings`, newRating);
+      const response = await axios.post(`${API_URL}/ratings`, {
+        userEmail,
+        rating,
+      });
       return response.data;
     } catch (error: unknown) {
       if (error instanceof Error) {
@@ -32,7 +35,7 @@ const add = createAsyncThunk<RatingI, RatingI>(
       }
       throw new Error("Failed to add rating");
     }
-  },
+  }
 );
 
 const ratingsActions = {
